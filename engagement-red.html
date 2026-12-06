@@ -16,15 +16,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-grad
 body.lock{overflow:hidden;height:100svh}
 /* cover */
 #gate{position:fixed;inset:0;z-index:60;overflow:hidden;background:#3b0610;transition:opacity 1.3s ease,transform 1.6s cubic-bezier(.6,0,.2,1);transform-origin:var(--kx,50%) var(--ky,33%)}
-#gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gate video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.7) saturate(1.15);transform:scale(1.12);transition:filter 2s ease,transform 2.6s ease}#gate.clear video{filter:none;transform:scale(1)}#gate::after{content:'';position:absolute;inset:14px;z-index:2;border:1px solid rgba(246,220,159,.65);border-radius:20px;pointer-events:none;box-shadow:inset 0 0 40px rgba(246,220,159,.12);transition:opacity 1s ease}#gate.clear::after{opacity:.0}
 #gate::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(35,3,10,.65) 0%,rgba(35,3,10,0) 30%,rgba(35,3,10,0) 70%,rgba(35,3,10,.55) 100%)}
-#gate .cap{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(34px + env(safe-area-inset-bottom,0px)) 24px 0;text-align:center;opacity:0;animation:cin 1.6s ease .6s forwards,cout .6s ease 1.5s forwards}
+#gate .cap{position:absolute;z-index:2;top:0;left:0;right:0;padding:calc(34px + env(safe-area-inset-bottom,0px)) 24px 0;text-align:center;opacity:0;animation:cin 1.6s ease .6s forwards,cout .6s ease 1.9s forwards}
 #gate .cap .s1{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
 #gate .cap .s2{font:400 clamp(52px,17vw,76px)/1.05 var(--script);color:var(--cream);margin-top:8px;text-shadow:0 3px 20px rgba(0,0,0,.6)}
 #gate .hint{position:absolute;z-index:2;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:center;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);animation:blink 2.2s ease-in-out infinite}
 @keyframes cin{to{opacity:1}}@keyframes cout{from{opacity:1}to{opacity:0}}
 @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
-#gate.go{transform:scale(2.4);opacity:0;pointer-events:none}
+#gate.go{transform:scale(1.6);opacity:0;filter:blur(16px);pointer-events:none}
 #gate.dead{display:none}
 #pop{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
 #pop .h{position:absolute;left:0;top:0;will-change:transform,opacity}
@@ -212,7 +212,7 @@ function openCard(){
   setTimeout(function(){d.getElementById('n1').classList.add('in');d.getElementById('n2').classList.add('in')},700);
   reveal();setTimeout(function(){gate.classList.add('dead')},1900);
 }
-function begin(){if(started)return;started=true;
+function begin(){if(started)return;started=true;setTimeout(function(){gate.classList.add('clear')},500);
   var p;try{cv.playbackRate=.85;p=cv.play()}catch(e){}
   if(p&&p.catch)p.catch(function(){started=false;hint.innerHTML='Tap to begin';});}
 cv.addEventListener('timeupdate',function(){if(!sparking){sparking=true;spark(30)}if(cv.duration&&cv.currentTime>=cv.duration-1.0)pop()});
